@@ -1,0 +1,523 @@
+﻿<Window x:Class="InsightRecoveryKey.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{DynamicResource App_Title}"
+        Width="1100" Height="760"
+        MinWidth="760" MinHeight="520"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Normal"
+        Background="{StaticResource PageBgBrush}"
+        Icon="/Assets/appicon.ico">
+  <Window.InputBindings>
+    <KeyBinding Key="F5" Command="{Binding PrimaryScanActionCommand}"/>
+  </Window.InputBindings>
+  <Window.Resources>
+    <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+  </Window.Resources>
+
+  <Grid FlowDirection="{Binding WindowFlowDirection}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <Grid Grid.Row="0">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="220"/>
+        <ColumnDefinition Width="*"/>
+      </Grid.ColumnDefinitions>
+
+      <!-- DARK NAVY SIDEBAR -->
+      <Border Grid.Column="0" Background="{StaticResource NavySidebarBrush}">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+          </Grid.RowDefinitions>
+
+          <StackPanel Orientation="Horizontal" Margin="14,16,14,12">
+            <Image Source="/Assets/appicon.ico" Width="36" Height="36" Margin="0,0,10,0" RenderOptions.BitmapScalingMode="HighQuality"/>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Text="{DynamicResource App_Title}" Foreground="White" FontWeight="Bold" FontSize="14.5"/>
+              <TextBlock Text="{DynamicResource App_Edition}" Foreground="#38BDF8" FontSize="10.5"/>
+            </StackPanel>
+          </StackPanel>
+
+          <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+              <RadioButton x:Name="NavKeysSerials" GroupName="MainNav" Style="{StaticResource NavButtonStyle}" HorizontalContentAlignment="Stretch" IsChecked="True" Checked="Nav_Checked" Tag="KeysAndSerials">
+                <Grid><TextBlock Text="{DynamicResource Nav_KeysSerials}" VerticalAlignment="Center"/><Border Background="#1E3A5F" CornerRadius="9" Padding="7,1" HorizontalAlignment="Right"><TextBlock Text="{Binding Results.AllKeysAndSerialsCount}" Foreground="#E2E8F0" FontSize="11" FontWeight="SemiBold"/></Border></Grid>
+              </RadioButton>
+              <RadioButton x:Name="NavRegistryKeys" GroupName="MainNav" Style="{StaticResource NavButtonStyle}" HorizontalContentAlignment="Stretch" Checked="Nav_Checked" Tag="RegistryKeys">
+                <Grid><TextBlock Text="{DynamicResource Nav_RegistryKeys}" VerticalAlignment="Center"/><Border Background="#1E3A5F" CornerRadius="9" Padding="7,1" HorizontalAlignment="Right"><TextBlock Text="{Binding Results.RegistryKeysCount}" Foreground="#E2E8F0" FontSize="11" FontWeight="SemiBold"/></Border></Grid>
+              </RadioButton>
+              <RadioButton x:Name="NavLicenseFiles" GroupName="MainNav" Style="{StaticResource NavButtonStyle}" HorizontalContentAlignment="Stretch" Checked="Nav_Checked" Tag="LicenseFiles">
+                <Grid><TextBlock Text="{DynamicResource Nav_LicenseFiles}" VerticalAlignment="Center"/><Border Background="#1E3A5F" CornerRadius="9" Padding="7,1" HorizontalAlignment="Right"><TextBlock Text="{Binding Results.LicenseFilesCount}" Foreground="#E2E8F0" FontSize="11" FontWeight="SemiBold"/></Border></Grid>
+              </RadioButton>
+              <RadioButton x:Name="NavHardware" GroupName="MainNav" Style="{StaticResource NavButtonStyle}" HorizontalContentAlignment="Stretch" Checked="Nav_Checked" Tag="HardwareAndSystem">
+                <Grid><TextBlock Text="{DynamicResource Nav_Hardware}" VerticalAlignment="Center"/><Border Background="#1E3A5F" CornerRadius="9" Padding="7,1" HorizontalAlignment="Right"><TextBlock Text="{Binding Results.HardwareIdsCount}" Foreground="#E2E8F0" FontSize="11" FontWeight="SemiBold"/></Border></Grid>
+              </RadioButton>
+              <RadioButton x:Name="NavLicenseInfo" GroupName="MainNav" Style="{StaticResource NavButtonStyle}" HorizontalContentAlignment="Stretch" Checked="Nav_Checked" Tag="LicenseInfo">
+                <Grid><TextBlock Text="{DynamicResource Nav_LicenseInfo}" VerticalAlignment="Center"/><Border Background="#1E3A5F" CornerRadius="9" Padding="7,1" HorizontalAlignment="Right"><TextBlock Text="{Binding Results.PartialResultsCount}" Foreground="#E2E8F0" FontSize="11" FontWeight="SemiBold"/></Border></Grid>
+              </RadioButton>
+              <RadioButton x:Name="NavInventory" GroupName="MainNav" Style="{StaticResource NavButtonStyle}" HorizontalContentAlignment="Stretch" Checked="Nav_Checked" Tag="SoftwareInventory">
+                <Grid><TextBlock Text="{DynamicResource Nav_Inventory}" VerticalAlignment="Center"/><Border Background="#1E3A5F" CornerRadius="9" Padding="7,1" HorizontalAlignment="Right"><TextBlock Text="{Binding Results.NoKeyAppsCount}" Foreground="#E2E8F0" FontSize="11" FontWeight="SemiBold"/></Border></Grid>
+              </RadioButton>
+              <RadioButton x:Name="NavNoKey" GroupName="MainNav" Content="{DynamicResource Nav_NoKey}" Style="{StaticResource NavButtonStyle}" Checked="Nav_Checked" Tag="NoKeyFound"/>
+              <RadioButton x:Name="NavExternal" GroupName="MainNav" Content="{DynamicResource Nav_External}" Style="{StaticResource NavButtonStyle}" Checked="Nav_Checked" Tag="ExternalSources"/>
+            </StackPanel>
+          </ScrollViewer>
+
+          <StackPanel Grid.Row="2" Margin="0,6,0,12">
+            <Separator Background="#1E3A5F" Margin="14,4,14,8"/>
+            <RadioButton x:Name="NavActualSupport" GroupName="MainNav" Content="{DynamicResource Nav_ActualSupport}" Style="{StaticResource NavButtonStyle}" Checked="Nav_Checked" Tag="ActualSupport"/>
+            <RadioButton x:Name="NavSettings" GroupName="MainNav" Content="{DynamicResource Nav_Settings}" Style="{StaticResource NavButtonStyle}" Checked="Nav_Checked" Tag="Settings"/>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <!-- MAIN WORKSPACE -->
+      <Grid Grid.Column="1" Margin="16,12,16,10">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Grid Grid.Row="0" Margin="0,0,0,8">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+          </Grid.ColumnDefinitions>
+          <StackPanel Margin="0,0,10,0">
+            <TextBlock Text="{DynamicResource Header_Title}" FontSize="19" FontWeight="Bold" Foreground="#0E2338" TextTrimming="CharacterEllipsis"/>
+            <TextBlock Text="{DynamicResource Header_Subtitle}" FontSize="12" Foreground="#64748B" TextTrimming="CharacterEllipsis"/>
+          </StackPanel>
+          <WrapPanel Grid.Column="1" VerticalAlignment="Center">
+            <Button x:Name="BtnPrimaryScan" Content="{Binding PrimaryScanButtonText}" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,6,0" Command="{Binding PrimaryScanActionCommand}"/>
+            <Button x:Name="BtnExportSelected" Content="{DynamicResource Btn_ExportSelected}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,6,0" IsEnabled="{Binding Results.HasSelectedItems}" Click="BtnExportSelected_Click"/>
+            <Button x:Name="BtnExportDisplayed" Content="{DynamicResource Btn_ExportDisplayed}" Style="{StaticResource SecondaryButtonStyle}" Click="BtnExportDisplayed_Click"/>
+          </WrapPanel>
+        </Grid>
+
+        <!-- RESULTS VIEW -->
+        <Grid Grid.Row="1" Visibility="{Binding IsResultsSection, Converter={StaticResource BoolToVis}}">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+          </Grid.RowDefinitions>
+
+          <!-- Source Selector + Providers -->
+          <Border Grid.Row="0" Style="{StaticResource CardStyle}" Padding="10" Margin="0,0,0,8">
+            <StackPanel>
+              <WrapPanel Margin="0,0,0,4">
+                <RadioButton x:Name="SrcCurrent" Content="{DynamicResource Source_CurrentDevice}" IsChecked="True" Margin="0,0,12,4" Checked="Src_Checked" Tag="CurrentDevice"/>
+                <RadioButton x:Name="SrcInternal" Content="{DynamicResource Source_InternalFolder}" Margin="0,0,12,4" Checked="Src_Checked" Tag="InternalDriveFolder"/>
+                <RadioButton x:Name="SrcExternal" Content="{DynamicResource Source_ExternalFolder}" Margin="0,0,12,4" Checked="Src_Checked" Tag="ExternalDriveFolder"/>
+                <RadioButton x:Name="SrcWinFolder" Content="{DynamicResource Source_WindowsFolder}" Margin="0,0,12,4" Checked="Src_Checked" Tag="WindowsFolder"/>
+                <RadioButton x:Name="SrcRegHive" Content="{DynamicResource Source_RegistryHive}" Margin="0,0,12,4" Checked="Src_Checked" Tag="RegistryHiveFile"/>
+                <RadioButton x:Name="SrcLicFile" Content="{DynamicResource Source_LicenseFile}" Margin="0,0,12,4" Checked="Src_Checked" Tag="UserLicenseFile"/>
+                <RadioButton x:Name="SrcExport" Content="{DynamicResource Source_PreviousExport}" Margin="0,0,12,4" Checked="Src_Checked" Tag="PreviousExportFile"/>
+              </WrapPanel>
+
+              <Grid Visibility="{Binding NeedsPathInput, Converter={StaticResource BoolToVis}}" Margin="0,0,0,4">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*"/>
+                  <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBox Text="{Binding TargetPath, UpdateSourceTrigger=PropertyChanged}" Height="28" Padding="6,4" FlowDirection="LeftToRight"/>
+                <Button Grid.Column="1" Content="{DynamicResource Source_PickFile}" Style="{StaticResource SecondaryButtonStyle}" Padding="10,4" Margin="6,0,0,0" Click="BtnPickSourcePath_Click"/>
+              </Grid>
+
+              <ItemsControl ItemsSource="{Binding AvailableProviders}">
+                <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <CheckBox Content="{Binding DisplayName}" IsChecked="{Binding IsChecked}" Margin="0,0,14,2" FontSize="12"/>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </Border>
+
+          <!-- 6 Colored Independent KPI Cards -->
+          <UniformGrid Grid.Row="1" Columns="6" Margin="0,0,0,8">
+            <Border Background="#F0FDF4" BorderBrush="#16A34A" BorderThickness="0,3,0,1" CornerRadius="6" Padding="8,6" Margin="0,0,6,0">
+              <StackPanel>
+                <TextBlock Text="{DynamicResource Kpi_FullKeys}" Foreground="#166534" FontSize="11" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Text="{Binding Results.FullKeysCount}" Foreground="#15803D" FontSize="19" FontWeight="Bold"/>
+              </StackPanel>
+            </Border>
+            <Border Background="#F0F9FF" BorderBrush="#0284C7" BorderThickness="0,3,0,1" CornerRadius="6" Padding="8,6" Margin="0,0,6,0">
+              <StackPanel>
+                <TextBlock Text="{DynamicResource Kpi_Serials}" Foreground="#0369A1" FontSize="11" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Text="{Binding Results.SerialNumbersCount}" Foreground="#0284C7" FontSize="19" FontWeight="Bold"/>
+              </StackPanel>
+            </Border>
+            <Border Background="#FFFBEB" BorderBrush="#D97706" BorderThickness="0,3,0,1" CornerRadius="6" Padding="8,6" Margin="0,0,6,0">
+              <StackPanel>
+                <TextBlock Text="{DynamicResource Kpi_Partial}" Foreground="#B45309" FontSize="11" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Text="{Binding Results.PartialResultsCount}" Foreground="#D97706" FontSize="19" FontWeight="Bold"/>
+              </StackPanel>
+            </Border>
+            <Border Background="#ECFDF5" BorderBrush="#059669" BorderThickness="0,3,0,1" CornerRadius="6" Padding="8,6" Margin="0,0,6,0">
+              <StackPanel>
+                <TextBlock Text="{DynamicResource Kpi_Hardware}" Foreground="#047857" FontSize="11" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Text="{Binding Results.HardwareIdsCount}" Foreground="#059669" FontSize="19" FontWeight="Bold"/>
+              </StackPanel>
+            </Border>
+            <Border Background="#F8FAFC" BorderBrush="#64748B" BorderThickness="0,3,0,1" CornerRadius="6" Padding="8,6" Margin="0,0,6,0">
+              <StackPanel>
+                <TextBlock Text="{DynamicResource Kpi_NoKey}" Foreground="#475569" FontSize="11" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Text="{Binding Results.NoKeyAppsCount}" Foreground="#334155" FontSize="19" FontWeight="Bold"/>
+              </StackPanel>
+            </Border>
+            <Border Background="#FFF1F2" BorderBrush="#DC2626" BorderThickness="0,3,0,1" CornerRadius="6" Padding="8,6">
+              <StackPanel>
+                <TextBlock Text="{DynamicResource Kpi_Unavailable}" Foreground="#991B1B" FontSize="11" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Text="{Binding Results.UnavailableSourcesCount}" Foreground="#DC2626" FontSize="19" FontWeight="Bold"/>
+              </StackPanel>
+            </Border>
+          </UniformGrid>
+
+          <!-- Search & Single-Row Multi-Filters -->
+          <StackPanel Grid.Row="2" Margin="0,0,0,8">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.5*"/>
+                <ColumnDefinition Width="5"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="5"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="5"/>
+                <ColumnDefinition Width="0.9*"/>
+                <ColumnDefinition Width="5"/>
+                <ColumnDefinition Width="0.9*"/>
+                <ColumnDefinition Width="5"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="5"/>
+                <ColumnDefinition Width="*"/>
+              </Grid.ColumnDefinitions>
+              <Grid Grid.Column="0">
+                <TextBox x:Name="TxtSearch" Text="{Binding Results.SearchText, UpdateSourceTrigger=PropertyChanged}" Height="28" Padding="6,4"/>
+                <TextBlock Text="Search product, publisher..." IsHitTestVisible="False" Foreground="#94A3B8" VerticalAlignment="Center" Margin="8,0" FontSize="11.5">
+                  <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                      <Setter Property="Visibility" Value="Collapsed"/>
+                      <Style.Triggers>
+                        <DataTrigger Binding="{Binding Text, ElementName=TxtSearch}" Value="">
+                          <Setter Property="Visibility" Value="Visible"/>
+                        </DataTrigger>
+                      </Style.Triggers>
+                    </Style>
+                  </TextBlock.Style>
+                </TextBlock>
+              </Grid>
+              <ComboBox Grid.Column="2" SelectedValuePath="Tag" SelectedValue="{Binding Results.ValueKindFilter}" Height="28">
+                <ComboBoxItem Content="Kind: All" Tag="All" IsSelected="True"/>
+                <ComboBoxItem Content="FullProductKey" Tag="FullProductKey"/>
+                <ComboBoxItem Content="SerialNumber" Tag="SerialNumber"/>
+                <ComboBoxItem Content="PartialProductKey" Tag="PartialProductKey"/>
+                <ComboBoxItem Content="LicenseInformation" Tag="LicenseInformation"/>
+                <ComboBoxItem Content="HardwareSerial" Tag="HardwareSerial"/>
+                <ComboBoxItem Content="SoftwareInventory" Tag="SoftwareInventory"/>
+              </ComboBox>
+              <ComboBox Grid.Column="4" SelectedValuePath="Tag" SelectedValue="{Binding Results.ValidationFilter}" Height="28">
+                <ComboBoxItem Content="Valid: All" Tag="All" IsSelected="True"/>
+                <ComboBoxItem Content="MatchesExpectedFormat" Tag="MatchesExpectedFormat"/>
+                <ComboBoxItem Content="ReadFromKnownSource" Tag="ReadFromKnownSource"/>
+                <ComboBoxItem Content="MatchesIndependentReference" Tag="MatchesIndependentReference"/>
+                <ComboBoxItem Content="UnconfirmedCandidate" Tag="UnconfirmedCandidate"/>
+                <ComboBoxItem Content="Invalid" Tag="Invalid"/>
+              </ComboBox>
+              <ComboBox Grid.Column="6" SelectedValuePath="Tag" SelectedValue="{Binding Results.ScopeFilter}" Height="28">
+                <ComboBoxItem Content="Scope: All" Tag="All" IsSelected="True"/>
+                <ComboBoxItem Content="CurrentUser" Tag="CurrentUser"/>
+                <ComboBoxItem Content="Machine" Tag="Machine"/>
+              </ComboBox>
+              <ComboBox Grid.Column="8" SelectedValuePath="Tag" SelectedValue="{Binding Results.ClassFilter}" Height="28">
+                <ComboBoxItem Content="Class: All" Tag="All" IsSelected="True"/>
+                <ComboBoxItem Content="Application" Tag="Application"/>
+                <ComboBoxItem Content="SystemComponent" Tag="SystemComponent"/>
+                <ComboBoxItem Content="Runtime" Tag="Runtime"/>
+                <ComboBoxItem Content="Update" Tag="Update"/>
+              </ComboBox>
+              <ComboBox Grid.Column="10" ItemsSource="{Binding Results.PublisherOptions}" SelectedItem="{Binding Results.PublisherFilter}" Height="28"/>
+              <ComboBox Grid.Column="12" ItemsSource="{Binding Results.ProductOptions}" SelectedItem="{Binding Results.ProductFilter}" Height="28"/>
+            </Grid>
+            <TextBlock Text="{DynamicResource Filter_HiddenSelected}" Foreground="#D97706" FontSize="11" Margin="2,2,0,0"
+                       Visibility="{Binding Results.HasHiddenSelection, Converter={StaticResource BoolToVis}}"/>
+          </StackPanel>
+
+          <!-- Results DataGrid -->
+          <Border Grid.Row="3" Style="{StaticResource CardStyle}" Padding="0" Margin="0,0,0,8">
+            <Grid>
+              <DataGrid x:Name="ResultsGrid"
+                        ItemsSource="{Binding Results.VisibleResults}"
+                        SelectedItem="{Binding Results.SelectedResult}"
+                        AutoGenerateColumns="False"
+                        CanUserAddRows="False"
+                        HeadersVisibility="Column"
+                        GridLinesVisibility="Horizontal"
+                        HorizontalGridLinesBrush="#E2E8F0"
+                        Background="White" AlternatingRowBackground="#F8FAFC" BorderThickness="0"
+                        RowHeight="34">
+                <DataGrid.RowStyle>
+                  <Style TargetType="DataGridRow">
+                    <Setter Property="Tag" Value="{Binding DataContext, RelativeSource={RelativeSource AncestorType=DataGrid}}"/>
+                    <Setter Property="ContextMenu">
+                      <Setter.Value>
+                        <ContextMenu>
+                          <MenuItem Header="{DynamicResource Btn_RevealTemp}"
+                                    IsEnabled="{Binding CanRevealAndCopyFullKey}"
+                                    Command="{Binding PlacementTarget.Tag.Results.ToggleRevealRowCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                    CommandParameter="{Binding}"/>
+                          <MenuItem Header="{DynamicResource Btn_CopyKey}"
+                                    IsEnabled="{Binding CanCopyValue}"
+                                    Command="{Binding PlacementTarget.Tag.Results.CopyRowValueCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                    CommandParameter="{Binding}"/>
+                          <Separator/>
+                          <MenuItem Header="{DynamicResource Col_Product}"
+                                    Command="{Binding PlacementTarget.Tag.Results.CopyRowProductNameCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                    CommandParameter="{Binding}"/>
+                          <MenuItem Header="{DynamicResource Ctx_CopySource}"
+                                    Command="{Binding PlacementTarget.Tag.Results.CopyRowSourceCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                    CommandParameter="{Binding}"/>
+                          <MenuItem Header="{DynamicResource Ctx_OpenSource}"
+                                    Command="{Binding PlacementTarget.Tag.Results.OpenSourceLocationCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                    CommandParameter="{Binding}"/>
+                        </ContextMenu>
+                      </Setter.Value>
+                    </Setter>
+                  </Style>
+                </DataGrid.RowStyle>
+                <DataGrid.Columns>
+                  <DataGridTemplateColumn Width="38" CanUserSort="False">
+                    <DataGridTemplateColumn.Header>
+                      <CheckBox IsChecked="{Binding DataContext.Results.AreAllVisibleSelected, RelativeSource={RelativeSource AncestorType=DataGrid}, Mode=OneWay}"
+                                Command="{Binding DataContext.Results.ToggleSelectAllVisibleCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                ToolTip="Select / Deselect All Displayed"
+                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </DataGridTemplateColumn.Header>
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <CheckBox IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTextColumn Header="{DynamicResource Col_Product}" Binding="{Binding ProductName}" IsReadOnly="True" Width="1.65*">
+                    <DataGridTextColumn.ElementStyle>
+                      <Style TargetType="TextBlock"><Setter Property="Padding" Value="6,0"/><Setter Property="TextTrimming" Value="CharacterEllipsis"/><Setter Property="VerticalAlignment" Value="Center"/></Style>
+                    </DataGridTextColumn.ElementStyle>
+                  </DataGridTextColumn>
+                  <DataGridTemplateColumn Header="{DynamicResource Col_Category}" Width="0.9*" CanUserSort="True" SortMemberPath="CategoryDisplay">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <Border Background="{Binding CategoryBackgroundHex}" CornerRadius="4" Padding="6,2" Margin="4,0" HorizontalAlignment="Left" VerticalAlignment="Center">
+                          <TextBlock Text="{Binding CategoryDisplay}" Foreground="{Binding CategoryForegroundHex}" FontSize="11" FontWeight="SemiBold"/>
+                        </Border>
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTextColumn Header="{DynamicResource Col_Version}" Binding="{Binding ProductVersion}" IsReadOnly="True" Width="0.9*">
+                    <DataGridTextColumn.ElementStyle>
+                      <Style TargetType="TextBlock"><Setter Property="FlowDirection" Value="LeftToRight"/><Setter Property="Padding" Value="6,0"/><Setter Property="TextTrimming" Value="CharacterEllipsis"/><Setter Property="VerticalAlignment" Value="Center"/></Style>
+                    </DataGridTextColumn.ElementStyle>
+                  </DataGridTextColumn>
+                  <DataGridTextColumn Header="{DynamicResource Col_Kind}" Binding="{Binding ResultKindDisplay}" IsReadOnly="True" Width="0.95*">
+                    <DataGridTextColumn.ElementStyle>
+                      <Style TargetType="TextBlock"><Setter Property="Padding" Value="6,0"/><Setter Property="TextTrimming" Value="CharacterEllipsis"/><Setter Property="VerticalAlignment" Value="Center"/></Style>
+                    </DataGridTextColumn.ElementStyle>
+                  </DataGridTextColumn>
+                  <DataGridTextColumn Header="{DynamicResource Col_Value}" Binding="{Binding MaskedOrPlainValue}" IsReadOnly="True" Width="1.45*">
+                    <DataGridTextColumn.ElementStyle>
+                      <Style TargetType="TextBlock"><Setter Property="FlowDirection" Value="LeftToRight"/><Setter Property="FontFamily" Value="Consolas"/><Setter Property="Padding" Value="6,0"/><Setter Property="TextTrimming" Value="CharacterEllipsis"/><Setter Property="VerticalAlignment" Value="Center"/></Style>
+                    </DataGridTextColumn.ElementStyle>
+                  </DataGridTextColumn>
+                  <DataGridTextColumn Header="{DynamicResource Col_Validation}" Binding="{Binding ValidationDisplay}" IsReadOnly="True" Width="1.1*">
+                    <DataGridTextColumn.ElementStyle>
+                      <Style TargetType="TextBlock"><Setter Property="Padding" Value="6,0"/><Setter Property="TextTrimming" Value="CharacterEllipsis"/><Setter Property="VerticalAlignment" Value="Center"/></Style>
+                    </DataGridTextColumn.ElementStyle>
+                  </DataGridTextColumn>
+                  <DataGridTemplateColumn Header="{DynamicResource Col_Actions}" Width="82" CanUserSort="False">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                          <Button Content="{Binding EyeLabel}" ToolTip="{Binding EyeToolTip}"
+                                  AutomationProperties.AutomationId="RowEyeButton"
+                                  AutomationProperties.Name="{Binding EyeAccessibleName}"
+                                  IsEnabled="{Binding CanRevealAndCopyFullKey}"
+                                  Command="{Binding DataContext.Results.ToggleRevealRowCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                  CommandParameter="{Binding}"
+                                  Width="30" Height="24" Padding="0" Margin="2,0"
+                                  Background="#F8FAFC" BorderBrush="#CBD5E1" BorderThickness="1" Cursor="Hand"/>
+                          <Button Content="📋" ToolTip="{Binding CopyToolTip}"
+                                  AutomationProperties.AutomationId="RowCopyButton"
+                                  AutomationProperties.Name="{Binding CopyAccessibleName}"
+                                  IsEnabled="{Binding CanCopyValue}"
+                                  Command="{Binding DataContext.Results.CopyRowValueCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                  CommandParameter="{Binding}"
+                                  Width="30" Height="24" Padding="0" Margin="2,0"
+                                  Background="#F8FAFC" BorderBrush="#CBD5E1" BorderThickness="1" Cursor="Hand"/>
+                        </StackPanel>
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                </DataGrid.Columns>
+              </DataGrid>
+
+              <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="20"
+                          Visibility="{Binding ShowEmptyOrIdleOverlay, Converter={StaticResource BoolToVis}}">
+                <TextBlock Text="{Binding EmptyTitleText}" FontSize="16" FontWeight="Bold" Foreground="#0E2338" HorizontalAlignment="Center"/>
+                <TextBlock Text="{Binding EmptyDescText}" Foreground="#64748B" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="420" Margin="0,6,0,10"/>
+              </StackPanel>
+            </Grid>
+          </Border>
+
+          <!-- Collapsible Technical Details Panel -->
+          <Expander Grid.Row="4" IsExpanded="False" Background="White" BorderBrush="#E2E8F0" BorderThickness="1" Padding="8">
+            <Expander.Header>
+              <TextBlock Text="{DynamicResource Details_Header}" FontWeight="SemiBold" Foreground="#0E2338" FontSize="12.5"/>
+            </Expander.Header>
+            <Grid Margin="4,4,4,2">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+              </Grid.ColumnDefinitions>
+              <StackPanel>
+                <TextBlock Text="{Binding Results.SelectedResult.ProductName, FallbackValue='—'}" FontWeight="Bold" Foreground="#0284C7" FontSize="13.5"/>
+                <TextBlock Text="{Binding Results.SelectedResult.MaskedOrPlainValue, FallbackValue=''}" FontFamily="Consolas" FontSize="12" FlowDirection="LeftToRight" TextWrapping="Wrap" Margin="0,2,0,2"/>
+                <WrapPanel>
+                  <TextBlock Text="{Binding Results.SelectedResult.Publisher, FallbackValue=''}" Foreground="#475569" FontSize="11.5" Margin="0,0,12,0"/>
+                  <TextBlock Text="{Binding Results.SelectedResult.ScopeDisplay, FallbackValue=''}" Foreground="#475569" FontSize="11.5" Margin="0,0,12,0"/>
+                  <TextBlock Text="{Binding Results.SelectedResult.EvidenceDisplay, FallbackValue=''}" Foreground="#0E2338" FontSize="11.5"/>
+                </WrapPanel>
+                <TextBlock Text="{Binding Results.SelectedResult.AllSourcesSummary, FallbackValue=''}" Foreground="#475569" FontSize="11" FlowDirection="LeftToRight" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Text="{Binding Results.SelectedResult.Model.Limitations, FallbackValue=''}" Foreground="#64748B" FontSize="11" TextWrapping="Wrap"/>
+              </StackPanel>
+
+              <WrapPanel Grid.Column="1" VerticalAlignment="Center">
+                <Button Content="{DynamicResource Btn_RevealTemp}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,2,6,2"
+                        IsEnabled="{Binding Results.SelectedResult.CanRevealAndCopyFullKey, FallbackValue=False}"
+                        Command="{Binding Results.RevealSelectedKeyTemporarilyCommand}"/>
+                <Button Content="{DynamicResource Btn_CopyKey}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,2,0,2"
+                        IsEnabled="{Binding Results.SelectedResult.CanRevealAndCopyFullKey, FallbackValue=False}"
+                        Command="{Binding Results.CopySelectedFullKeyCommand}"/>
+              </WrapPanel>
+            </Grid>
+          </Expander>
+        </Grid>
+
+        <!-- ACTUAL SUPPORT VIEW -->
+        <ScrollViewer Grid.Row="1" Visibility="{Binding IsActualSupportSection, Converter={StaticResource BoolToVis}}" VerticalScrollBarVisibility="Auto">
+          <StackPanel>
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,10">
+              <StackPanel>
+                <TextBlock Text="{DynamicResource Support_Header}" FontSize="16" FontWeight="Bold" Foreground="#0E2338" Margin="0,0,0,8"/>
+                <TextBlock Text="{DynamicResource Support_Supported}" TextWrapping="Wrap" Margin="0,3" Foreground="#166534" FontWeight="SemiBold"/>
+                <TextBlock Text="{DynamicResource Support_Excluded}" TextWrapping="Wrap" Margin="0,6,0,0" Foreground="#92400E" FontWeight="SemiBold"/>
+              </StackPanel>
+            </Border>
+
+            <ItemsControl ItemsSource="{Binding LocalizedCapabilities}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Border Style="{StaticResource CardStyle}" Margin="0,0,0,8">
+                    <StackPanel>
+                      <TextBlock Text="{Binding DisplayName}" FontWeight="Bold" Foreground="#0E2338"/>
+                      <TextBlock Text="{Binding OfficialSource}" FontSize="12" Foreground="#0284C7" FlowDirection="LeftToRight"/>
+                      <TextBlock Text="{Binding DisplayLimitations}" TextWrapping="Wrap" Foreground="#475569" FontSize="12" Margin="0,4,0,0"/>
+                    </StackPanel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </ScrollViewer>
+
+        <!-- SETTINGS VIEW -->
+        <ScrollViewer Grid.Row="1" Visibility="{Binding IsSettingsSection, Converter={StaticResource BoolToVis}}" VerticalScrollBarVisibility="Auto">
+          <StackPanel>
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,10">
+              <StackPanel>
+                <TextBlock Text="{DynamicResource Nav_Settings}" FontSize="16" FontWeight="Bold" Foreground="#0E2338" Margin="0,0,0,12"/>
+                <WrapPanel Margin="0,0,0,10">
+                  <TextBlock Text="{DynamicResource Set_Lang}" Width="220" VerticalAlignment="Center"/>
+                  <Button Content="العربية (RTL)" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,0" Command="{Binding SettingsVm.SwitchLanguageCommand}" CommandParameter="ar"/>
+                  <Button Content="English (LTR)" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding SettingsVm.SwitchLanguageCommand}" CommandParameter="en"/>
+                </WrapPanel>
+                <WrapPanel Margin="0,0,0,8">
+                  <TextBlock Text="{DynamicResource Set_RevealSec}" Width="220" VerticalAlignment="Center"/>
+                  <TextBox Text="{Binding SettingsVm.Settings.SecretRevealSeconds}" Width="80" Height="28" Padding="4"/>
+                </WrapPanel>
+                <WrapPanel Margin="0,0,0,8">
+                  <TextBlock Text="{DynamicResource Set_ClipSec}" Width="220" VerticalAlignment="Center"/>
+                  <TextBox Text="{Binding SettingsVm.Settings.ClipboardClearSeconds}" Width="80" Height="28" Padding="4"/>
+                </WrapPanel>
+                <WrapPanel Margin="0,0,0,8">
+                  <TextBlock Text="{DynamicResource Set_MaxDepth}" Width="220" VerticalAlignment="Center"/>
+                  <TextBox Text="{Binding SettingsVm.Settings.MaxFolderScanDepth}" Width="80" Height="28" Padding="4"/>
+                </WrapPanel>
+                <WrapPanel Margin="0,0,0,12">
+                  <TextBlock Text="{DynamicResource Set_MaxFiles}" Width="220" VerticalAlignment="Center"/>
+                  <TextBox Text="{Binding SettingsVm.Settings.MaxFolderScanFiles}" Width="80" Height="28" Padding="4"/>
+                </WrapPanel>
+                <Button Content="{DynamicResource Set_Save}" Style="{StaticResource PrimaryButtonStyle}" HorizontalAlignment="Left" Command="{Binding SettingsVm.SaveCommand}"/>
+              </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,10">
+              <StackPanel>
+                <TextBlock Text="{DynamicResource Act_Title}" FontSize="15" FontWeight="Bold" Foreground="#0E2338" Margin="0,0,0,8"/>
+                <TextBlock Text="{Binding SettingsVm.LicenseStatusText}" Foreground="#0284C7" FontWeight="SemiBold" Margin="0,0,0,8" TextWrapping="Wrap"/>
+                <WrapPanel Margin="0,0,0,8">
+                  <TextBlock Text="{DynamicResource Act_KeyLabel}" Width="220" VerticalAlignment="Center"/>
+                  <TextBox Text="{Binding SettingsVm.LicenseKeyInput, UpdateSourceTrigger=PropertyChanged}" Width="320" Height="28" Padding="4" FlowDirection="LeftToRight" FontFamily="Consolas"/>
+                </WrapPanel>
+                <WrapPanel>
+                  <Button Content="{DynamicResource Act_Activate}" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,8,0" Command="{Binding SettingsVm.ActivateLicenseCommand}"/>
+                  <Button Content="{DynamicResource Act_Unbind}" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding SettingsVm.UnbindLicenseCommand}"/>
+                </WrapPanel>
+              </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}">
+              <StackPanel>
+                <TextBlock Text="{DynamicResource About_Title}" FontWeight="Bold" Foreground="#0E2338" FlowDirection="LeftToRight"/>
+                <TextBlock Text="{DynamicResource About_Desc}" Foreground="#475569" TextWrapping="Wrap" Margin="0,4,0,8"/>
+                <WrapPanel Margin="0,0,0,6">
+                  <Button Content="{DynamicResource Upd_Check}" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,8,0" Command="{Binding SettingsVm.CheckForUpdatesCommand}"/>
+                  <Button Content="{DynamicResource Upd_Website}" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding SettingsVm.OpenUpdateWebsiteCommand}"/>
+                </WrapPanel>
+                <TextBlock Text="{Binding SettingsVm.UpdateStatusText}" Foreground="#0284C7" FontSize="12" TextWrapping="Wrap"/>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+      </Grid>
+    </Grid>
+
+    <!-- BOTTOM STATUS BAR -->
+    <Border Grid.Row="1" Background="White" BorderBrush="#E2E8F0" BorderThickness="0,1,0,0" Padding="14,6">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto"/>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Text="{Binding ScanState}" FontWeight="SemiBold" Foreground="#0E2338" VerticalAlignment="Center" Margin="0,0,12,0"/>
+        <TextBlock Grid.Column="1" Text="{Binding StatusMessage}" Foreground="#475569" HorizontalAlignment="Center" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+
+        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+          <Button Content="EN" Style="{StaticResource SecondaryButtonStyle}" Padding="8,3" Margin="0,0,4,0" Command="{Binding SettingsVm.SwitchLanguageCommand}" CommandParameter="en"/>
+          <Button Content="العربية" Style="{StaticResource SecondaryButtonStyle}" Padding="8,3" Command="{Binding SettingsVm.SwitchLanguageCommand}" CommandParameter="ar"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

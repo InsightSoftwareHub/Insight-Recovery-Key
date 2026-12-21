@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/InsightRecoveryKey.App/InsightRecoveryKey.App.csproj" />
+    <Project Path="src/InsightRecoveryKey.Core/InsightRecoveryKey.Core.csproj" />
+    <Project Path="src/InsightRecoveryKey.Infrastructure/InsightRecoveryKey.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/InsightRecoveryKey.IntegrationTests/InsightRecoveryKey.IntegrationTests.csproj" />
+    <Project Path="tests/InsightRecoveryKey.UiTests/InsightRecoveryKey.UiTests.csproj" />
+    <Project Path="tests/InsightRecoveryKey.UnitTests/InsightRecoveryKey.UnitTests.csproj" />
+  </Folder>
+</Solution>

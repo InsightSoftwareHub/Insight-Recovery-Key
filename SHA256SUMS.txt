@@ -1,0 +1,2 @@
+﻿659ac425e4365b0d86268b5d49bfbcca0bffd15e4f1c73ce8584a8dd07169ccf  InsightRecoveryKey_Setup_v1.4.0_x64.exe
+d6fceedbc7cf2ac14d875c4396624cfaabd94d22c3b02423d3d576bcbb19cea7  InsightRecoveryKey_v1.4.0_Portable.zip

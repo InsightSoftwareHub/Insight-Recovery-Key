@@ -1,0 +1,80 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+  <sys:String x:Key="App_Title">Insight Recovery Key</sys:String>
+  <sys:String x:Key="App_Publisher">INSIGHT Software</sys:String>
+  <sys:String x:Key="App_Edition">Pro Edition v1.4.0</sys:String>
+  <sys:String x:Key="Header_Title">License Recovery &amp; System Information Center</sys:String>
+  <sys:String x:Key="Header_Subtitle">Recover Windows keys and supported software licenses separately from inventory</sys:String>
+
+  <!-- Sidebar Tabs -->
+  <sys:String x:Key="Nav_KeysSerials">All Keys</sys:String>
+  <sys:String x:Key="Nav_RegistryKeys">Registry Keys</sys:String>
+  <sys:String x:Key="Nav_LicenseFiles">License Files</sys:String>
+  <sys:String x:Key="Nav_LicenseInfo">License Info</sys:String>
+  <sys:String x:Key="Nav_Hardware">Hardware &amp; System IDs</sys:String>
+  <sys:String x:Key="Nav_NoKey">No Key Found</sys:String>
+  <sys:String x:Key="Nav_Inventory">Software Inventory</sys:String>
+  <sys:String x:Key="Nav_External">External Sources</sys:String>
+  <sys:String x:Key="Nav_ActualSupport">Actual Support</sys:String>
+  <sys:String x:Key="Nav_Settings">Settings</sys:String>
+
+  <!-- Source & Scan -->
+  <sys:String x:Key="Source_CurrentDevice">This Device</sys:String>
+  <sys:String x:Key="Source_InternalFolder">Internal Folder</sys:String>
+  <sys:String x:Key="Source_ExternalFolder">External Folder</sys:String>
+  <sys:String x:Key="Source_WindowsFolder">Windows Folder</sys:String>
+  <sys:String x:Key="Source_RegistryHive">Registry Hive File</sys:String>
+  <sys:String x:Key="Source_LicenseFile">License File</sys:String>
+  <sys:String x:Key="Source_PreviousExport">Previous Export (JSON)</sys:String>
+  <sys:String x:Key="Source_PickFile">Select Path...</sys:String>
+  <sys:String x:Key="Btn_StartScan">Start Scan</sys:String>
+  <sys:String x:Key="Btn_Rescan">Rescan</sys:String>
+  <sys:String x:Key="Btn_CancelScan">Cancel</sys:String>
+  <sys:String x:Key="Btn_ExportSelected">Export Selected</sys:String>
+  <sys:String x:Key="Btn_ExportDisplayed">Export Displayed</sys:String>
+
+  <!-- Counters -->
+  <sys:String x:Key="Kpi_FullKeys">Full Keys</sys:String>
+  <sys:String x:Key="Kpi_Serials">Serials</sys:String>
+  <sys:String x:Key="Kpi_Partial">Partial Results</sys:String>
+  <sys:String x:Key="Kpi_Hardware">Hardware IDs</sys:String>
+  <sys:String x:Key="Kpi_NoKey">Inventory (No Provider)</sys:String>
+  <sys:String x:Key="Kpi_Unavailable">Unavailable Sources</sys:String>
+
+  <!-- Table Columns -->
+  <sys:String x:Key="Col_Product">Product</sys:String>
+  <sys:String x:Key="Col_Category">Category</sys:String>
+  <sys:String x:Key="Col_Version">Version</sys:String>
+  <sys:String x:Key="Col_Kind">Value Kind</sys:String>
+  <sys:String x:Key="Col_Value">Value</sys:String>
+  <sys:String x:Key="Col_Validation">Validation</sys:String>
+  <sys:String x:Key="Col_Actions">Actions</sys:String>
+  <sys:String x:Key="Filter_HiddenSelected">Some selected items are hidden by active filter</sys:String>
+
+  <!-- Details -->
+  <sys:String x:Key="Details_Header">Technical Details &amp; Evidence</sys:String>
+  <sys:String x:Key="Btn_RevealTemp">Reveal Temp</sys:String>
+  <sys:String x:Key="Btn_CopyKey">Copy Key</sys:String>
+
+  <!-- Settings -->
+  <sys:String x:Key="Set_Lang">Language:</sys:String>
+  <sys:String x:Key="Set_RevealSec">Temp Key Reveal (seconds):</sys:String>
+  <sys:String x:Key="Set_ClipSec">Clipboard Auto-Clear (seconds):</sys:String>
+  <sys:String x:Key="Set_MaxDepth">Max Folder Scan Depth:</sys:String>
+  <sys:String x:Key="Set_MaxFiles">Max Folder Scan Files:</sys:String>
+  <sys:String x:Key="Set_Save">Save Settings</sys:String>
+  <sys:String x:Key="Ctx_CopySource">Copy Source Path</sys:String>
+  <sys:String x:Key="Ctx_OpenSource">Open Source Location (Registry / Explorer)</sys:String>
+  <sys:String x:Key="Support_Header">Actual Support &amp; Scope (v1.4.0)</sys:String>
+  <sys:String x:Key="Support_Supported">• Actually Supported: Windows Firmware OEM Key, Microsoft/Office DigitalProductId, Windows/Office partial license status, Smart Registry License Scan, Local Vendor License Files, Hardware &amp; System IDs (WMI), Installed/Portable Software Inventory, and offline SOFTWARE Hive reading.</sys:String>
+  <sys:String x:Key="Support_Excluded">• Unsupported / Out of Scope: Browser, Email, Network Credential Manager, and Wi-Fi password extraction, system secrets (SAM/LSA/BootKey/DPAPI_SYSTEM), and BitLocker system store extraction.</sys:String>
+  <sys:String x:Key="Act_Title">License Activation (Insight License Studio)</sys:String>
+  <sys:String x:Key="Act_KeyLabel">License Serial Key:</sys:String>
+  <sys:String x:Key="Act_Activate">Activate</sys:String>
+  <sys:String x:Key="Act_Unbind">Unbind Device</sys:String>
+  <sys:String x:Key="About_Title">Insight Recovery Key — Pro Edition v1.4.0 (INSIGHT Software)</sys:String>
+  <sys:String x:Key="About_Desc">Read-only local recovery for Windows keys, software licenses, license files, and hardware IDs, strictly separated from software inventory.</sys:String>
+  <sys:String x:Key="Upd_Check">Check for Updates</sys:String>
+  <sys:String x:Key="Upd_Website">Visit software.insight-ye.com</sys:String>
+</ResourceDictionary>

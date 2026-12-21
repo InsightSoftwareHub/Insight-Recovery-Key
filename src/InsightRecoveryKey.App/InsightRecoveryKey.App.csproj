@@ -1,0 +1,34 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>InsightRecoveryKey</AssemblyName>
+    <RootNamespace>InsightRecoveryKey.App</RootNamespace>
+    <Version>1.0.0</Version>
+    <Company>INSIGHT Software</Company>
+    <Product>Insight Recovery Key</Product>
+    <Description>Insight Recovery Key - Local Encrypted Vault for Licenses and User-Provided Recovery Information</Description>
+    <ApplicationIcon>Assets\appicon.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="CommunityToolkit.Mvvm">
+      <HintPath>Libs\CommunityToolkit.Mvvm.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\InsightRecoveryKey.Core\InsightRecoveryKey.Core.csproj" />
+    <ProjectReference Include="..\InsightRecoveryKey.Infrastructure\InsightRecoveryKey.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\**" />
+  </ItemGroup>
+
+</Project>

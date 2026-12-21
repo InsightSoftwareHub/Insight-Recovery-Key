@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.trx
+TestResults/
+*.log
+InsightRecoveryKey_Setup_*.exe
+InsightRecoveryKey_*_Portable.zip

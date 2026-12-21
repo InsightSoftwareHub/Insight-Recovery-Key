@@ -1,0 +1,80 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+  <sys:String x:Key="App_Title">Insight Recovery Key</sys:String>
+  <sys:String x:Key="App_Publisher">INSIGHT Software</sys:String>
+  <sys:String x:Key="App_Edition">Pro Edition v1.4.0</sys:String>
+  <sys:String x:Key="Header_Title">مركز استرداد التراخيص ومعلومات النظام</sys:String>
+  <sys:String x:Key="Header_Subtitle">استرداد مفاتيح Windows وتراخيص البرامج المدعومة وفصلها عن الجرد</sys:String>
+
+  <!-- Sidebar Tabs -->
+  <sys:String x:Key="Nav_KeysSerials">جميع المفاتيح</sys:String>
+  <sys:String x:Key="Nav_RegistryKeys">مفاتيح السجل</sys:String>
+  <sys:String x:Key="Nav_LicenseFiles">ملفات التراخيص</sys:String>
+  <sys:String x:Key="Nav_LicenseInfo">معلومات التراخيص</sys:String>
+  <sys:String x:Key="Nav_Hardware">العتاد ومعرفات النظام</sys:String>
+  <sys:String x:Key="Nav_NoKey">برامج بلا مفتاح</sys:String>
+  <sys:String x:Key="Nav_Inventory">جرد البرامج</sys:String>
+  <sys:String x:Key="Nav_External">المصادر الخارجية</sys:String>
+  <sys:String x:Key="Nav_ActualSupport">الدعم الفعلي</sys:String>
+  <sys:String x:Key="Nav_Settings">الإعدادات</sys:String>
+
+  <!-- Source & Scan -->
+  <sys:String x:Key="Source_CurrentDevice">الجهاز الحالي</sys:String>
+  <sys:String x:Key="Source_InternalFolder">مجلد قرص داخلي</sys:String>
+  <sys:String x:Key="Source_ExternalFolder">مجلد قرص خارجي</sys:String>
+  <sys:String x:Key="Source_WindowsFolder">مجلد Windows</sys:String>
+  <sys:String x:Key="Source_RegistryHive">ملف سجل (Hive)</sys:String>
+  <sys:String x:Key="Source_LicenseFile">ملف ترخيص</sys:String>
+  <sys:String x:Key="Source_PreviousExport">تصدير سابق (JSON)</sys:String>
+  <sys:String x:Key="Source_PickFile">اختيار مسار...</sys:String>
+  <sys:String x:Key="Btn_StartScan">بدء الفحص</sys:String>
+  <sys:String x:Key="Btn_Rescan">إعادة الفحص</sys:String>
+  <sys:String x:Key="Btn_CancelScan">إلغاء</sys:String>
+  <sys:String x:Key="Btn_ExportSelected">تصدير المحدد</sys:String>
+  <sys:String x:Key="Btn_ExportDisplayed">تصدير المعروض</sys:String>
+
+  <!-- Counters -->
+  <sys:String x:Key="Kpi_FullKeys">مفاتيح كاملة</sys:String>
+  <sys:String x:Key="Kpi_Serials">سيريالات</sys:String>
+  <sys:String x:Key="Kpi_Partial">نتائج جزئية</sys:String>
+  <sys:String x:Key="Kpi_Hardware">معرفات العتاد</sys:String>
+  <sys:String x:Key="Kpi_NoKey">جرد البرامج (بلا مزود)</sys:String>
+  <sys:String x:Key="Kpi_Unavailable">مصادر تعذرت قراءتها</sys:String>
+
+  <!-- Table Columns -->
+  <sys:String x:Key="Col_Product">البرنامج</sys:String>
+  <sys:String x:Key="Col_Category">الفئة</sys:String>
+  <sys:String x:Key="Col_Version">الإصدار</sys:String>
+  <sys:String x:Key="Col_Kind">نوع القيمة</sys:String>
+  <sys:String x:Key="Col_Value">القيمة</sys:String>
+  <sys:String x:Key="Col_Validation">حالة التحقق</sys:String>
+  <sys:String x:Key="Col_Actions">إجراءات</sys:String>
+  <sys:String x:Key="Filter_HiddenSelected">توجد عناصر محددة مخفية بواسطة الفلتر الحالي</sys:String>
+
+  <!-- Details -->
+  <sys:String x:Key="Details_Header">التفاصيل التقنية والدليل</sys:String>
+  <sys:String x:Key="Btn_RevealTemp">عرض مؤقت</sys:String>
+  <sys:String x:Key="Btn_CopyKey">نسخ المفتاح</sys:String>
+
+  <!-- Settings -->
+  <sys:String x:Key="Set_Lang">اللغة:</sys:String>
+  <sys:String x:Key="Set_RevealSec">مهلة عرض المفتاح المؤقت (ثوانٍ):</sys:String>
+  <sys:String x:Key="Set_ClipSec">مهلة مسح الحافظة (ثوانٍ):</sys:String>
+  <sys:String x:Key="Set_MaxDepth">أقصى عمق لفحص المجلدات:</sys:String>
+  <sys:String x:Key="Set_MaxFiles">أقصى عدد ملفات في المجلد:</sys:String>
+  <sys:String x:Key="Set_Save">حفظ الإعدادات</sys:String>
+  <sys:String x:Key="Ctx_CopySource">نسخ مسار المصدر</sys:String>
+  <sys:String x:Key="Ctx_OpenSource">فتح موقع المصدر (Registry / Explorer)</sys:String>
+  <sys:String x:Key="Support_Header">الدعم الفعلي وحدود الإصدار v1.4.0</sys:String>
+  <sys:String x:Key="Support_Supported">• المدعوم فعليًا على الجهاز: مفاتيح Windows OEM وDigitalProductId (Windows وOffice)، معلومات الترخيص الجزئي، المسح الذكي لمفاتيح السجل، ملفات التراخيص المحلية، معرفات العتاد والنظام (WMI)، جرد البرامج المثبتة والمحمولة، وقراءة ملفات SOFTWARE Hive غير المتصلة.</sys:String>
+  <sys:String x:Key="Support_Excluded">• غير مدعوم / خارج النطاق: استخراج كلمات مرور المتصفحات والبريد والشبكات وWi-Fi وCredential Manager، أسرار النظام (SAM/LSA/BootKey/DPAPI_SYSTEM)، ومفاتيح BitLocker من مخازن النظام.</sys:String>
+  <sys:String x:Key="Act_Title">تفعيل الترخيص (Insight License Studio)</sys:String>
+  <sys:String x:Key="Act_KeyLabel">مفتاح الترخيص (Serial Key):</sys:String>
+  <sys:String x:Key="Act_Activate">تفعيل</sys:String>
+  <sys:String x:Key="Act_Unbind">إلغاء ربط الجهاز</sys:String>
+  <sys:String x:Key="About_Title">Insight Recovery Key — Pro Edition v1.4.0 (INSIGHT Software)</sys:String>
+  <sys:String x:Key="About_Desc">أداة محلية للقراءة فقط لاسترداد مفاتيح Windows وتراخيص البرامج وملفات التراخيص ومعرفات العتاد، منفصلة تمامًا عن جرد البرامج.</sys:String>
+  <sys:String x:Key="Upd_Check">التحقق من التحديثات</sys:String>
+  <sys:String x:Key="Upd_Website">زيارة software.insight-ye.com</sys:String>
+</ResourceDictionary>
