@@ -11,7 +11,7 @@
 [![Framework](https://img.shields.io/badge/.NET-10.0%20WPF-512BD4?style=flat-square)](#المزايا-الرئيسية)
 [![Privacy](https://img.shields.io/badge/Privacy-100%25%20Local%20Read--Only-16A34A?style=flat-square)](SECURITY.md)
 
-[الموقع الرسمي](https://software.insight-ye.com/ar/software/insight-recovery-key) · [English (README.md)](README.md) · [ملاحظات الإصدار](RELEASE_NOTES.md) · [الدعم](SUPPORT.md) · [الأمان](SECURITY.md)
+[English (README.md)](README.md) · [ملاحظات الإصدار](RELEASE_NOTES.md) · [الدعم](SUPPORT.md) · [الأمان](SECURITY.md)
 
 </div>
 
@@ -69,9 +69,8 @@ InsightRecoveryKey.exe report.txt
 
 ---
 
-## الروابط الرسمية
-- **صفحة المنتج**: [https://software.insight-ye.com/ar/software/insight-recovery-key](https://software.insight-ye.com/ar/software/insight-recovery-key)
-- **GitHub**:
-  - [https://github.com/InsightSoftwareHub](https://github.com/InsightSoftwareHub)
-  - [https://github.com/alarifi](https://github.com/alarifi)
-- **التحقق من سلامة الملفات**: راجع بصمات [`SHA256SUMS.txt`](SHA256SUMS.txt).
+## الإصدارات والتوثيق
+- تُوزّع النسخ التنفيذية الرسمية عبر قسم **GitHub Releases** فقط.
+- **ملاحظات الإصدار**: [`RELEASE_NOTES.md`](RELEASE_NOTES.md)
+- **الدعم الفني**: [`SUPPORT.md`](SUPPORT.md)
+- **سياسة الأمان والخصوصية**: [`SECURITY.md`](SECURITY.md)

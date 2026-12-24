@@ -11,7 +11,7 @@
 [![Framework](https://img.shields.io/badge/.NET-10.0%20WPF-512BD4?style=flat-square)](#architecture)
 [![Privacy](https://img.shields.io/badge/Privacy-100%25%20Local%20Read--Only-16A34A?style=flat-square)](SECURITY.md)
 
-[Official Website](https://software.insight-ye.com/software/insight-recovery-key) · [العربية (README.ar.md)](README.ar.md) · [Release Notes](RELEASE_NOTES.md) · [Support](SUPPORT.md) · [Security](SECURITY.md)
+[العربية (README.ar.md)](README.ar.md) · [Release Notes](RELEASE_NOTES.md) · [Support](SUPPORT.md) · [Security](SECURITY.md)
 
 </div>
 
@@ -97,13 +97,12 @@ InsightRecoveryKey.exe report.txt
 
 ---
 
-## Download & Links
+## Releases & Documentation
 
-- **Official Product Page**: [https://software.insight-ye.com/software/insight-recovery-key](https://software.insight-ye.com/software/insight-recovery-key)
-- **GitHub Organizations**:
-  - [https://github.com/InsightSoftwareHub](https://github.com/InsightSoftwareHub)
-  - [https://github.com/alarifi](https://github.com/alarifi)
-- **Verify Downloads**: Check file hashes against [`SHA256SUMS.txt`](SHA256SUMS.txt).
+- Official compiled builds are distributed through **GitHub Releases** only.
+- **Release Notes**: [`RELEASE_NOTES.md`](RELEASE_NOTES.md)
+- **Support**: [`SUPPORT.md`](SUPPORT.md)
+- **Security & Privacy Policy**: [`SECURITY.md`](SECURITY.md)
 
 ---
 
