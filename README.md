@@ -6,10 +6,10 @@
 
 **Fast, Clean, Read-Only Windows Product Key, Software License, & Hardware ID Recovery Center**
 
-[![Version](https://img.shields.io/badge/Version-1.4.0-0284C7?style=flat-square)](RELEASE_NOTES.md)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20x64-0E2338?style=flat-square)](#requirements)
-[![Framework](https://img.shields.io/badge/.NET-10.0%20WPF-512BD4?style=flat-square)](#architecture)
-[![Privacy](https://img.shields.io/badge/Privacy-100%25%20Local%20Read--Only-16A34A?style=flat-square)](SECURITY.md)
+![Version](RELEASE_NOTES.md)
+![Platform](#requirements)
+![Framework](#architecture)
+![Privacy](SECURITY.md)
 
 [العربية (README.ar.md)](README.ar.md) · [Release Notes](RELEASE_NOTES.md) · [Support](SUPPORT.md) · [Security](SECURITY.md)
 
@@ -109,3 +109,7 @@ InsightRecoveryKey.exe report.txt
 <div align="center">
 Made by <strong>INSIGHT Software</strong> · © 2026 INSIGHT Software. All rights reserved.
 </div>
+
+---
+
+<div align="center"><strong>If you find this project useful, please consider starring this repository and sharing your feedback!</strong></div>
